@@ -1,6 +1,6 @@
 // Formulário do diagnóstico: 5 etapas, rascunho no navegador, envio para o Apps Script.
 // A URL do Apps Script entra em ENDPOINT depois da instalação (ver envio/README.md).
-const ENDPOINT = "";
+const ENDPOINT = "https://script.google.com/macros/s/AKfycbyIjMzqC7HgLq9gU4Xbg06SG4O2dYXV93kGvUk7cMLhEXW3GfdldM3ctREdOnxUayt9/exec";
 const WHATSAPP = "5511986868794";
 const EMAIL = "mcc.lucas.cyrillo@gmail.com";
 const CHAVE = "gos-diagnostico-v1";
