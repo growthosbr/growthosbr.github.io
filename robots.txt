@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://mcclucascyrillo-debug.github.io/sitemap.xml

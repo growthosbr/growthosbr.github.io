@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Diagnóstico gratuito · Growth OS</title>
+<meta name="description" content="Responda em 2 minutos e receba um raio-x do seu growth: página, anúncios, rastreamento e a conta do lucro. Gratuito e sem acesso às suas contas.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400..650&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/site.css">
+</head>
+<body>
+<a class="pular" href="#principal">Pular para o conteúdo</a>
+<header class="conteudo topo-nav">
+  <a class="marca" href="/"><span class="marca__mostrador" aria-hidden="true"></span>Growth OS</a>
+  <nav class="topo-nav__links" aria-label="Principal">
+    <a href="/#metodo">Método</a>
+    <a href="/#quem">Quem desenhou</a>
+  </nav>
+</header>
+<main id="principal" class="conteudo diag">
+  <div class="diag__lado">
+    <h1>Diagnóstico gratuito</h1>
+    <p class="secao__intro">Dois minutos de perguntas. Em troca, um raio-x do seu growth com três achados e o tamanho de cada oportunidade.</p>
+    <ul class="recebe">
+      <li>Sem pedir acesso às suas contas.</li>
+      <li>Lido por gente, não por um robô de resposta automática.</li>
+      <li>Sem compromisso de contratar.</li>
+    </ul>
+  </div>
+
+  <div class="diag__cartao">
+    <form id="form-diag" novalidate>
+      <div class="progresso" aria-hidden="true"><span id="progresso-barra"></span></div>
+      <p class="progresso__texto" id="progresso-texto" aria-live="polite">Etapa 1 de 5 · Contato</p>
+
+      <fieldset data-etapa="1" data-titulo="Contato">
+        <legend>Para quem mandamos o diagnóstico?</legend>
+        <div class="campo"><label for="nome">Seu nome</label><input id="nome" name="nome" autocomplete="name" required data-erro="Escreva seu nome."><p class="erro" id="erro-nome"></p></div>
+        <div class="campo"><label for="empresa">Empresa</label><input id="empresa" name="empresa" autocomplete="organization" required data-erro="Escreva o nome da empresa."><p class="erro" id="erro-empresa"></p></div>
+        <div class="campo"><label for="site">Site <span class="opcional">(se tiver)</span></label><input id="site" name="site" autocomplete="url" inputmode="url" placeholder="suaempresa.com.br"><p class="erro" id="erro-site"></p></div>
+        <div class="campo"><label for="whatsapp">WhatsApp</label><input id="whatsapp" name="whatsapp" type="tel" autocomplete="tel" inputmode="tel" required placeholder="11 99999-0000" data-erro="Escreva o WhatsApp com DDD."><p class="erro" id="erro-whatsapp"></p></div>
+        <div class="campo"><label for="email">E-mail</label><input id="email" name="email" type="email" autocomplete="email" required data-erro="Escreva um e-mail válido, como nome@empresa.com.br."><p class="erro" id="erro-email"></p></div>
+        <div class="isca" aria-hidden="true"><label for="website">Não preencha</label><input id="website" name="website" tabindex="-1" autocomplete="off"></div>
+        <div class="navega"><button class="btn btn--escuro" type="submit">Continuar</button></div>
+      </fieldset>
+
+      <fieldset data-etapa="2" data-titulo="O negócio" hidden>
+        <legend>Conte do negócio</legend>
+        <div class="campo"><label for="setor">Setor</label>
+          <select id="setor" name="setor" required data-erro="Escolha o setor mais próximo.">
+            <option value="">Escolha</option>
+            <option>Moda e acessórios</option><option>Saúde e estética</option><option>Educação</option><option>Serviços financeiros</option><option>Casa e decoração</option><option>Alimentação</option><option>Tecnologia e software</option><option>Indústria</option><option>Serviços profissionais</option><option>Outro</option>
+          </select><p class="erro" id="erro-setor"></p></div>
+        <div class="campo" role="radiogroup" aria-labelledby="l-modelo"><p class="rotulo" id="l-modelo">Como você vende</p>
+          <div class="opcoes">
+            <label><input type="radio" name="modelo" value="Loja online" required data-erro="Escolha como você vende.">Loja online</label>
+            <label><input type="radio" name="modelo" value="Geração de contatos">Geração de contatos</label>
+            <label><input type="radio" name="modelo" value="B2B">Venda para empresas</label>
+            <label><input type="radio" name="modelo" value="App">App</label>
+          </div><p class="erro" id="erro-modelo"></p></div>
+        <div class="campo"><label for="faturamento">Faturamento por mês</label>
+          <select id="faturamento" name="faturamento" required data-erro="Escolha uma faixa de faturamento.">
+            <option value="">Escolha</option><option>Até R$ 50 mil</option><option>R$ 50 mil a 200 mil</option><option>R$ 200 mil a 1 milhão</option><option>R$ 1 a 5 milhões</option><option>Acima de R$ 5 milhões</option>
+          </select><p class="erro" id="erro-faturamento"></p></div>
+        <div class="duas-colunas">
+          <div class="campo"><label for="ticket">Ticket médio <span class="opcional">(R$)</span></label><input id="ticket" name="ticket" inputmode="decimal" placeholder="180"></div>
+          <div class="campo"><label for="margem">Margem aproximada <span class="opcional">(%)</span></label><input id="margem" name="margem" inputmode="decimal" placeholder="40"></div>
+        </div>
+        <div class="navega"><button class="btn" type="button" data-voltar>Voltar</button><button class="btn btn--escuro" type="submit">Continuar</button></div>
+      </fieldset>
+
+      <fieldset data-etapa="3" data-titulo="A mídia" hidden>
+        <legend>E a mídia hoje?</legend>
+        <div class="campo"><label for="investimento">Investimento em mídia por mês</label>
+          <select id="investimento" name="investimento" required data-erro="Escolha uma faixa de investimento.">
+            <option value="">Escolha</option><option>Ainda não invisto</option><option>Até R$ 5 mil</option><option>R$ 5 mil a 20 mil</option><option>R$ 20 mil a 100 mil</option><option>R$ 100 mil a 500 mil</option><option>Acima de R$ 500 mil</option>
+          </select><p class="erro" id="erro-investimento"></p></div>
+        <div class="campo"><p class="rotulo">Canais ativos <span class="opcional">(marque todos)</span></p>
+          <div class="opcoes">
+            <label><input type="checkbox" name="canais" value="Meta">Meta</label>
+            <label><input type="checkbox" name="canais" value="Google">Google</label>
+            <label><input type="checkbox" name="canais" value="TikTok">TikTok</label>
+            <label><input type="checkbox" name="canais" value="LinkedIn">LinkedIn</label>
+            <label><input type="checkbox" name="canais" value="Outro">Outro</label>
+          </div></div>
+        <div class="campo" role="radiogroup" aria-labelledby="l-operador"><p class="rotulo" id="l-operador">Quem opera hoje</p>
+          <div class="opcoes">
+            <label><input type="radio" name="operador" value="Time próprio" required data-erro="Diga quem opera a mídia hoje.">Time próprio</label>
+            <label><input type="radio" name="operador" value="Agência">Agência</label>
+            <label><input type="radio" name="operador" value="Ninguém">Ninguém</label>
+          </div><p class="erro" id="erro-operador"></p></div>
+        <div class="navega"><button class="btn" type="button" data-voltar>Voltar</button><button class="btn btn--escuro" type="submit">Continuar</button></div>
+      </fieldset>
+
+      <fieldset data-etapa="4" data-titulo="A dor" hidden>
+        <legend>O que mais trava hoje?</legend>
+        <div class="campo" role="radiogroup" aria-labelledby="l-trava"><p class="rotulo" id="l-trava">Escolha uma</p>
+          <div class="opcoes opcoes--lista">
+            <label><input type="radio" name="trava" value="Custo por venda alto" required data-erro="Escolha o que mais trava.">O custo por venda está alto</label>
+            <label><input type="radio" name="trava" value="Não sei o que funciona">Não sei o que está funcionando</label>
+            <label><input type="radio" name="trava" value="Rastreamento não confiável">Os números não batem com a venda real</label>
+            <label><input type="radio" name="trava" value="Criativo não performa">Os anúncios cansam rápido</label>
+            <label><input type="radio" name="trava" value="Página não converte">O tráfego chega e não converte</label>
+            <label><input type="radio" name="trava" value="Escalar sem perder margem">Não consigo escalar sem perder margem</label>
+          </div><p class="erro" id="erro-trava"></p></div>
+        <div class="campo"><label for="meta90">Meta para os próximos 90 dias</label><input id="meta90" name="meta90" placeholder="Ex.: dobrar as vendas com o mesmo investimento"></div>
+        <div class="campo"><label for="uma_coisa">Se você pudesse resolver uma coisa agora, qual seria?</label><textarea id="uma_coisa" name="uma_coisa" rows="3"></textarea></div>
+        <div class="navega"><button class="btn" type="button" data-voltar>Voltar</button><button class="btn btn--escuro" type="submit">Continuar</button></div>
+      </fieldset>
+
+      <fieldset data-etapa="5" data-titulo="Maturidade" hidden>
+        <legend>Última etapa</legend>
+        <div class="campo" role="radiogroup" aria-labelledby="l-cpa"><p class="rotulo" id="l-cpa">Você sabe quanto custa, de verdade, cada venda?</p>
+          <div class="opcoes">
+            <label><input type="radio" name="sabe_cpa" value="Sim" required data-erro="Escolha uma resposta.">Sim</label>
+            <label><input type="radio" name="sabe_cpa" value="Mais ou menos">Mais ou menos</label>
+            <label><input type="radio" name="sabe_cpa" value="Não">Não</label>
+          </div><p class="erro" id="erro-sabe_cpa"></p></div>
+        <div class="campo" role="radiogroup" aria-labelledby="l-crm"><p class="rotulo" id="l-crm">Usa CRM?</p>
+          <div class="opcoes">
+            <label><input type="radio" name="usa_crm" value="Sim">Sim</label>
+            <label><input type="radio" name="usa_crm" value="Não">Não</label>
+          </div></div>
+        <div class="campo"><label for="qual_crm">Qual? <span class="opcional">(se usar)</span></label><input id="qual_crm" name="qual_crm"></div>
+        <div class="campo consentimento">
+          <label><input type="checkbox" id="consentimento" name="consentimento" data-erro="Marque para podermos usar suas respostas no diagnóstico.">Concordo que o Growth OS use estas respostas para preparar o diagnóstico e falar comigo, como descrito na <a href="/privacidade/">política de privacidade</a>.</label>
+          <p class="erro" id="erro-consentimento"></p></div>
+        <div class="navega"><button class="btn" type="button" data-voltar>Voltar</button><button class="btn btn--prim" type="submit" id="enviar">Pedir diagnóstico</button></div>
+      </fieldset>
+
+      <div class="aviso aviso--falha" id="falha" hidden role="alert" tabindex="-1">
+        <p><strong>Não conseguimos enviar agora.</strong> Suas respostas continuam salvas neste navegador. Mande por aqui que chega do mesmo jeito:</p>
+        <p class="acoes"><a class="btn btn--escuro btn--pequeno whatsapp" href="#">Mandar pelo WhatsApp</a><a class="btn btn--pequeno email" href="#">Mandar por e-mail</a></p>
+      </div>
+    </form>
+
+    <section id="recebido" class="recebido" hidden tabindex="-1" aria-labelledby="t-recebido">
+      <span class="marca__mostrador recebido__marca" aria-hidden="true"></span>
+      <h2 id="t-recebido">Recebido.</h2>
+      <p>Em até 5 dias úteis o diagnóstico chega no seu e-mail. Se quiser adiantar a conversa, mande um oi no WhatsApp: suas respostas já vão junto.</p>
+      <p class="acoes"><a class="btn btn--prim whatsapp" href="#">Falar no WhatsApp</a><a class="btn" href="/">Voltar ao início</a></p>
+    </section>
+  </div>
+</main>
+<footer class="rodape">
+  <div class="conteudo">
+    <p>LMCYRILLO Serviços em Tecnologia da Informação · CNPJ 51.926.389/0001-31 · São Paulo, SP</p>
+    <nav aria-label="Rodapé"><a href="/privacidade/">Privacidade</a><a href="/termos/">Termos</a><a href="mailto:mcc.lucas.cyrillo@gmail.com">Contato</a></nav>
+  </div>
+</footer>
+<script src="/js/diagnostico.js"></script>
+</body>
+</html>
